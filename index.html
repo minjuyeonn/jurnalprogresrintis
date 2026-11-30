@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4A6C0">
+<title>Jurnal Progres Quest Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{--ink:#3B1F2B;--pink:#F4A6C0;--pink2:#FBD3E3;--cream:#FFF1F6;--stone:#B9B2B6;--c1:#F27CA8;--c2:#B83A7C;--c3:#7E2A63;--c4:#4A1B42;--l1:#FDE3EE;--l2:#F8D5E8;--l3:#EBD0E2;--l4:#E3C8DC;
+--px:"Press Start 2P","Courier New",monospace;--tx:"VT323","Courier New",monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:var(--tx);font-size:22px;line-height:1.3;background-color:var(--pink2);
+background-image:linear-gradient(45deg,#f6c2d5 25%,transparent 25%,transparent 75%,#f6c2d5 75%),linear-gradient(45deg,#f6c2d5 25%,transparent 25%,transparent 75%,#f6c2d5 75%);background-size:48px 48px;background-position:0 0,24px 24px}
+main{max-width:680px;margin:0 auto;padding:0 14px 56px}
+.grass{height:28px;margin:0 -14px 18px;background:linear-gradient(var(--pink) 0 16px,transparent 16px),repeating-linear-gradient(90deg,var(--pink) 0 16px,transparent 16px 40px);position:relative}
+.grass::after{content:"";position:absolute;left:0;right:0;top:16px;height:12px;background:repeating-linear-gradient(90deg,var(--pink) 0 16px,transparent 16px 32px,var(--pink) 32px 48px,transparent 48px 72px)}
+h1{font-family:var(--px);font-size:clamp(20px,6vw,30px);line-height:1.3;margin:0 0 6px;text-shadow:3px 3px 0 var(--pink)}
+h2{font-family:var(--px);font-size:14px;line-height:1.4;margin:0}
+.lead{margin:0 0 16px}
+.blk{background:var(--cream);border:4px solid var(--ink);box-shadow:inset -4px -4px 0 rgba(59,31,43,.18),inset 4px 4px 0 rgba(255,255,255,.8)}
+.hotbar{display:flex;gap:8px;justify-content:center;margin:6px 0 20px}
+.slot{width:64px;height:64px;display:grid;place-items:center;background:var(--stone);border:4px solid var(--ink);box-shadow:inset 4px 4px 0 rgba(0,0,0,.25),inset -4px -4px 0 rgba(255,255,255,.4);font-family:var(--px);font-size:16px;color:#6d6469}
+.slot.open{color:var(--ink)}
+.slot.done{color:#fff;animation:pop .4s steps(4)}
+.slot[data-n="1"].open{background:var(--c1)}.slot[data-n="2"].open{background:var(--c2);color:#fff}.slot[data-n="3"].open{background:var(--c3);color:#fff}.slot[data-n="4"].open{background:var(--c4);color:#fff}
+.lvl{margin-bottom:18px;padding:16px}
+.lvl.locked{background:var(--stone)}
+.lvl.locked .body{display:none}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:var(--px);font-size:10px;padding:6px 8px;color:#fff;border:3px solid var(--ink)}
+.sub{margin:0 0 10px}
+.lock-msg{display:none;margin:0}.lvl.locked .lock-msg{display:block}
+label{display:block;font-family:var(--px);font-size:10px;line-height:1.6;margin:14px 0 6px}
+textarea,input[type=text],input[type=date],select{width:100%;font:inherit;font-size:22px;color:var(--ink);background:#fff;border:4px solid var(--ink);box-shadow:inset 4px 4px 0 rgba(59,31,43,.15);padding:8px 10px;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:4px solid #fff;outline-offset:0;box-shadow:0 0 0 4px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+button{font-family:var(--px);font-size:10px;line-height:1.5;color:var(--ink);background:var(--c);border:4px solid var(--ink);box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.4);padding:12px 14px;min-height:48px;cursor:pointer;border-radius:0}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(3px);box-shadow:inset 4px 4px 0 rgba(0,0,0,.28)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.go{--c:var(--c1)}
+.lvl.l2 button.go,.lvl.l3 button.go,.lvl.l4 button.go{color:#fff}
+.lvl.l2 button.go{--c:var(--c2)}.lvl.l3 button.go{--c:var(--c3)}.lvl.l4 button.go{--c:var(--c4)}
+button.alt{--c:var(--stone)}
+button.send{--c:var(--c3);color:#fff}
+.pos{border-top:4px dotted var(--ink);padding-top:10px;margin-top:14px}.pos:first-child{border:0;padding-top:0;margin-top:0}
+.pos p{margin:0 0 6px;font-family:var(--px);font-size:10px;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+label.pl{display:inline-block;margin:0;font:inherit}
+.pl input{position:absolute;opacity:0}
+.pl span{display:block;font-family:var(--px);font-size:9px;line-height:1.5;padding:10px;min-height:44px;background:#fff;border:4px solid var(--ink);box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.4);cursor:pointer}
+.pl input:checked+span{background:var(--c3);color:#fff}
+.pl input:focus-visible+span{outline:4px solid #fff;box-shadow:0 0 0 4px var(--ink)}
+.q{margin:16px 0 4px;font-family:var(--px);font-size:10px;line-height:1.6}
+.xpbar{--p:50%;-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:8px 0 4px;background:linear-gradient(90deg,var(--c1) var(--p),#fff var(--p));border:4px solid var(--ink);border-radius:0}
+.xpbar::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:38px;background:var(--stone);border:4px solid var(--ink);box-shadow:inset 3px 3px 0 rgba(255,255,255,.6),inset -3px -3px 0 rgba(0,0,0,.3);cursor:pointer}
+.xpbar::-moz-range-thumb{width:12px;height:30px;background:var(--stone);border:4px solid var(--ink);border-radius:0}
+.scale{display:flex;justify-content:space-between;font-size:20px}
+.done-msg{display:none;margin-top:14px;align-items:center;gap:10px}
+.lvl.done .done-msg{display:flex}
+.orb{flex:none;width:32px;height:32px;display:inline-grid;place-items:center;border:4px solid var(--ink);color:#fff;font-size:18px;animation:pop .4s steps(4)}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.final{display:none;padding:18px}.final.show{display:block}
+.orbs{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.orbs .orb{width:48px;height:48px;font-size:26px}
+pre{white-space:pre-wrap;font:22px/1.3 var(--tx);background:#fff;border:4px dashed var(--ink);padding:10px 12px;margin:0}
+.okl{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font:22px/1.3 var(--tx)}
+.okl input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--c3)}
+#msg{min-height:30px;margin-top:12px}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);width:min(92vw,360px);background:#2b1620;color:#fff;border:4px solid #fff;box-shadow:0 0 0 4px var(--ink);padding:10px 12px;display:flex;gap:12px;align-items:center;z-index:20;transition:transform .35s steps(6)}
+.toast.show{transform:translate(-50%,0)}
+.toast b{display:block;font-family:var(--px);font-size:9px;line-height:1.6;color:#ffd84a;font-weight:400}
+.toast span.t{font-size:20px}
+.note{margin-top:22px;font-size:19px}
+@media print{body{background:#fff}.grass,.lead,.hotbar,.lvl,.toast,.note,.row,.okl,#msg,h1{display:none}.final{display:block;border:0;box-shadow:none;background:none}.orbs{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="orb" id="tor" style="background:var(--c1)">★</span><div><b>Advancement Made!</b><span class="t" id="tt"></span></div></div>
+<main>
+<div class="grass" aria-hidden="true"></div>
+<h1>Jurnal Progres</h1>
+<p class="lead">Empat level untuk mengecek Peta Jalanmu. Tidak ada jawaban benar atau salah. Tulis dengan jujur, karena ini untuk menemanimu saat evaluasi bersama guru BK.</p>
+
+<div class="hotbar" aria-hidden="true"><div class="slot open" data-n="1" id="s1">1</div><div class="slot" data-n="2" id="s2">2</div><div class="slot" data-n="3" id="s3">3</div><div class="slot" data-n="4" id="s4">4</div></div>
+
+<section class="lvl l1 blk" id="L1">
+  <div class="hd"><span class="tag" style="background:var(--c1);color:var(--ink)">Level 1</span><h2>Data Evaluasi</h2></div>
+  <p class="sub">Isi dulu datamu untuk evaluasi bersama kali ini.</p>
+  <div class="body">
+    <label for="nama">Namaku</label><input type="text" id="nama" autocomplete="name">
+    <label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option><option>X</option><option>XI</option><option>XII</option><option>Sudah lulus</option></select>
+    <label for="ci">Evaluasi bersama ke-</label><select id="ci"><option value="">Pilih</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+    <label for="tgl">Tanggal evaluasi bersama</label><input type="date" id="tgl">
+    <div class="row"><button class="go" data-done="1">Siap, lanjut</button></div>
+  </div>
+  <p class="lock-msg">Terkunci.</p>
+  <div class="done-msg"><span class="orb" style="background:var(--c1)">★</span>Level 1 selesai. Lanjut ke pos-posmu.</div>
+</section>
+
+<section class="lvl l2 blk locked" id="L2">
+  <div class="hd"><span class="tag" style="background:var(--c2)">Level 2</span><h2>Cek Pos</h2></div>
+  <p class="sub">Lihat lagi Peta Jalanku, lalu tandai kondisi tiap pos.</p>
+  <div class="body">
+    <div id="pos"></div>
+    <div class="row"><button class="go" data-done="2">Siap, lanjut</button></div>
+  </div>
+  <p class="lock-msg">Selesaikan Level 1 untuk membuka level ini.</p>
+  <div class="done-msg"><span class="orb" style="background:var(--c2)">★</span>Level 2 selesai. Posisimu sudah terpetakan.</div>
+</section>
+
+<section class="lvl l3 blk locked" id="L3">
+  <div class="hd"><span class="tag" style="background:var(--c3)">Level 3</span><h2>Jurnal</h2></div>
+  <p class="sub">Catat capaian, hambatan, dan hal yang perlu diubah.</p>
+  <div class="body">
+    <label for="jalan">Capaian: apa yang sudah berjalan?</label><textarea id="jalan"></textarea>
+    <label for="hambat">Hambatan: apa yang menghambat?</label><textarea id="hambat"></textarea>
+    <label for="ubah">Hal yang perlu diubah</label><textarea id="ubah"></textarea>
+    <p class="q">Bagaimana Plan B-ku?</p><div class="pills" id="planb"></div>
+    <div class="row"><button class="go" data-done="3">Siap, lanjut</button></div>
+  </div>
+  <p class="lock-msg">Selesaikan Level 2 untuk membuka level ini.</p>
+  <div class="done-msg"><span class="orb" style="background:var(--c3)">★</span>Level 3 selesai. Jurnalmu tercatat.</div>
+</section>
+
+<section class="lvl l4 blk locked" id="L4">
+  <div class="hd"><span class="tag" style="background:var(--c4)">Level 4</span><h2>Refleksi</h2></div>
+  <p class="sub">Lihat lagi arahmu dan tentukan langkah kecil berikutnya.</p>
+  <div class="body">
+    <label for="yakin">Seberapa yakin aku dengan arahku sekarang? <span id="yv">3</span> dari 5</label>
+    <input type="range" class="xpbar" id="yakin" min="1" max="5" value="3">
+    <div class="scale"><span>Masih ragu</span><span>Mantap</span></div>
+    <label for="belajar">Yang kupelajari tentang diriku</label><textarea id="belajar"></textarea>
+    <label for="next">Satu langkah kecil berikutnya</label><textarea id="next" style="min-height:64px"></textarea>
+    <label for="by">Kulakukan sebelum tanggal</label><input type="date" id="by">
+    <p class="q">Aku butuh bantuan dari</p><div class="pills" id="bantu"></div>
+    <div class="row"><button class="go" data-done="4">Selesaikan quest</button></div>
+  </div>
+  <p class="lock-msg">Selesaikan Level 3 untuk membuka level ini.</p>
+  <div class="done-msg"><span class="orb" style="background:var(--c4)">★</span>Level 4 selesai.</div>
+</section>
+
+<section class="final blk" id="fin">
+  <h2>Quest selesai!</h2>
+  <div class="orbs"><span class="orb" style="background:var(--c1)">★</span><span class="orb" style="background:var(--c2)">★</span><span class="orb" style="background:var(--c3)">★</span><span class="orb" style="background:var(--c4)">★</span></div>
+  <p class="sub">Ini ringkasan jurnalmu. Cek dulu sebelum dikirim.</p>
+  <pre id="out"></pre>
+  <label class="okl"><input type="checkbox" id="setuju"><span>Aku paham jawabanku akan dibaca guru BK untuk menemaniku saat evaluasi bersama.</span></label>
+  <div class="row"><button class="send" id="kirim" disabled>Kirim ke guru BK</button><button class="alt" id="salin">Salin teks</button><button class="alt" id="cetak">Simpan PDF / Cetak</button><button class="alt" id="reset">Kosongkan</button></div>
+  <div id="msg" role="status"></div>
+</section>
+
+<p class="note">Isianmu tersimpan di perangkat ini supaya tidak hilang. Isinya baru dikirim ke guru BK kalau kamu menekan tombol Kirim.</p>
+</main>
+<script>
+// Tempel URL Web App dari Google Apps Script di bawah ini.
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxNGFngAT5082ujtOShJiyRlxMXvNEjts4cSIDGZ4lYhGSh-fDpDZ9RNFIpRcP3pD9bnQ/exec";
+
+var POS=["Kelas X (sekarang)","Kelas XI","Kelas XII","Setelah lulus"],ST=["Sudah jalan","Sebagian","Belum mulai"],PB=["Belum perlu","Sedang kucoba","Sudah kupakai"],BT=["Guru BK","Orang tua","Teman kelompok","Guru produktif","BKK / DUDI"];
+var NAMES=["","Data Evaluasi","Cek Pos","Jurnal","Refleksi"],COL=["","var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
+var KEY="jurnal-quest-v3",state=0,tmr;
+var $=function(i){return document.getElementById(i)};
+function pills(box,name,list,type){$(box).innerHTML=list.map(function(t){return '<label class="pl"><input type="'+type+'" name="'+name+'" value="'+t+'"><span>'+t+'</span></label>'}).join("")}
+$("pos").innerHTML=POS.map(function(p,i){return '<div class="pos"><p>'+p+'</p><div class="pills" id="s'+i+'"></div><input type="text" id="l'+i+'" placeholder="Langkah yang kucek" aria-label="Langkah '+p+'"></div>'}).join("");
+POS.forEach(function(_,i){pills("s"+i,"st"+i,ST,"radio")});
+pills("planb","planb",PB,"radio");pills("bantu","bantu",BT,"checkbox");
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}
+function vals(n){return [].map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return e.value})}
+function tgl(v){return v?new Date(v+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"-"}
+function build(){var t=["JURNAL PROGRES","Nama: "+($("nama").value||"-")+" | Kelas: "+($("kelas").value||"-")+" | Evaluasi bersama ke-"+($("ci").value||"-")+" | Tanggal: "+tgl($("tgl").value),"","CEK LANGKAH"];
+POS.forEach(function(p,i){t.push("- "+p+": "+(val("st"+i)||"-")+($("l"+i).value?" ("+$("l"+i).value+")":""))});
+t.push("","JURNAL","Capaian: "+($("jalan").value||"-"),"Hambatan: "+($("hambat").value||"-"),"Perlu diubah: "+($("ubah").value||"-"),"Plan B: "+(val("planb")||"-"),"","REFLEKSI","Keyakinan pada arahku: "+$("yakin").value+"/5","Yang kupelajari: "+($("belajar").value||"-"),"Langkah kecil berikutnya: "+($("next").value||"-")+" (sebelum "+tgl($("by").value)+")","Bantuan dari: "+(vals("bantu").join(", ")||"-"));
+return t.join("\n")}
+function row(){var r=[$("nama").value,$("kelas").value,$("ci").value,$("tgl").value];POS.forEach(function(_,i){r.push(val("st"+i),$("l"+i).value)});
+return r.concat([$("jalan").value,$("hambat").value,$("ubah").value,val("planb"),$("yakin").value,$("belajar").value,$("next").value,$("by").value,vals("bantu").join(", ")])}
+function save(){var d={_s:state};document.querySelectorAll("input[type=text],input[type=date],input[type=range],select,textarea").forEach(function(e){d[e.id]=e.value});document.querySelectorAll("input[type=radio]:checked,input[type=checkbox][name]:checked").forEach(function(e){(d.c=d.c||[]).push(e.name+"|"+e.value)});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(x){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;state=d._s||0;Object.keys(d).forEach(function(k){if(k!="c"&&k!="_s"&&$(k))$(k).value=d[k]});(d.c||[]).forEach(function(s){var a=s.split("|");var e=document.querySelector('input[name="'+a[0]+'"][value="'+a[1]+'"]');if(e)e.checked=true})}catch(x){}}
+function paint(){for(var n=1;n<=4;n++){var open=state>=n-1,done=state>=n;
+$("s"+n).className="slot"+(open?" open":"")+(done?" done":"");$("s"+n).textContent=done?"★":n;
+$("L"+n).className="lvl l"+n+" blk"+(open?"":" locked")+(done?" done":"")}
+$("fin").className="final blk"+(state>=4?" show":"")}
+function upd(){var y=$("yakin");$("yv").textContent=y.value;y.style.setProperty("--p",((y.value-1)/4*100)+"%");$("out").textContent=build();$("kirim").disabled=!$("setuju").checked;save()}
+function toast(n){$("tt").textContent="Level "+n+": "+NAMES[n]+" selesai";$("tor").style.background=COL[n];$("toast").className="toast show";clearTimeout(tmr);tmr=setTimeout(function(){$("toast").className="toast"},3200)}
+function msg(m){$("msg").textContent=m;setTimeout(function(){$("msg").textContent=""},6000)}
+document.addEventListener("input",upd);document.addEventListener("change",upd);
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!t.dataset.done)return;var n=+t.dataset.done;
+if(state<n){state=n;paint();toast(n);upd();var nx=$(n<4?"L"+(n+1):"fin");try{nx.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}}});
+$("salin").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(build()):Promise.reject()).then(function(){msg("Teks tersalin.")},function(){msg("Gagal menyalin. Pilih teks di ringkasan lalu salin manual.")})};
+$("cetak").onclick=function(){window.print()};
+$("kirim").onclick=function(){
+ if(!$("nama").value){msg("Isi namamu dulu di Level 1.");return}
+ if(!SCRIPT_URL){msg("Link spreadsheet belum dipasang. Hubungi guru BK.");return}
+ $("kirim").disabled=true;
+ fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({row:JSON.stringify(row())})})
+ .then(function(){msg("Terkirim ke guru BK. Simpan PDF juga untuk arsipmu.")},function(){msg(navigator.onLine===false?"Kamu sedang offline. Sambungkan internet, lalu kirim lagi.":"Tidak bisa terhubung ke spreadsheet. Buka lewat link situs aslinya (bukan pratinjau), atau simpan PDF dan serahkan ke guru BK.")})
+ .then(function(){$("kirim").disabled=!$("setuju").checked})};
+$("reset").onclick=function(){if(confirm("Kosongkan semua isian?")){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}};
+load();if(!$("tgl").value)$("tgl").valueAsDate=new Date();paint();upd();
+</script>
+</body>
+</html>
